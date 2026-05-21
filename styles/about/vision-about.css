@@ -1,0 +1,161 @@
+/* styles/about/vision-about.css */
+
+.va-premium {
+    position: relative;
+    width: 100%;
+    background-color: #faf9f6; /* Very soft beige to make white cards pop */
+    padding: 120px 5%;
+    overflow: hidden;
+}
+
+.vap-container {
+    max-width: 1300px;
+    margin: 0 auto;
+}
+
+/* --- Epic Intro --- */
+.vap-intro {
+    text-align: center;
+    max-width: 950px;
+    margin: 0 auto 90px auto;
+}
+
+.vap-heading {
+    font-size: clamp(2rem, 3vw, 2.8rem);
+    font-family: var(--font-heading, 'Clash Display', sans-serif);
+    font-weight: 600;
+    color: #111111;
+    line-height: 1.3;
+    margin: 0 0 24px 0;
+    letter-spacing: -0.01em;
+}
+
+.vap-desc {
+    font-size: clamp(1.05rem, 1.5vw, 1.15rem);
+    color: #555555;
+    line-height: 1.7;
+    margin: 0 auto;
+    max-width: 800px;
+}
+
+/* --- Layout Grid --- */
+.vap-layout {
+    display: flex;
+    gap: 60px;
+    align-items: stretch;
+}
+
+/* --- Left: Cards --- */
+.vap-cards-col {
+    flex: 0 0 50%;
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+/* Bento Style Card */
+.vap-card {
+    position: relative;
+    background: #ffffff;
+    border-radius: 24px;
+    padding: 40px;
+    border: 1px solid rgba(0, 0, 0, 0.04);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.02);
+    overflow: hidden;
+    transition: transform 0.4s cubic-bezier(0.165, 0.84, 0.44, 1), box-shadow 0.4s ease;
+    cursor: default;
+}
+
+.vap-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 40px rgba(200, 32, 39, 0.08);
+    border-color: rgba(200, 32, 39, 0.15);
+}
+
+/* Soft red gradient sweep on hover */
+.vap-card-hover-bg {
+    position: absolute; inset: 0;
+    background: linear-gradient(135deg, rgba(200, 32, 39, 0.03) 0%, transparent 100%);
+    opacity: 0; transition: opacity 0.4s ease; pointer-events: none;
+}
+.vap-card:hover .vap-card-hover-bg { opacity: 1; }
+
+.vap-card-content { position: relative; z-index: 2; }
+
+.vap-card-header {
+    display: flex; align-items: center; gap: 16px; margin-bottom: 20px;
+}
+
+.vap-icon {
+    width: 54px; height: 54px; font-size: 26px; line-height: 1;
+    background: #fdf5f5; border: 1px solid rgba(200, 32, 39, 0.1);
+    border-radius: 16px; display: flex; justify-content: center; align-items: center;
+    transition: transform 0.4s ease, background 0.4s ease;
+}
+.vap-card:hover .vap-icon { transform: scale(1.1) rotate(-5deg); background: rgba(200, 32, 39, 0.1); }
+
+.vap-card-title {
+    font-size: 1.8rem; font-family: var(--font-heading, sans-serif);
+    font-weight: 700; color: #111111; margin: 0;
+}
+
+.vap-card-text { font-size: 1.05rem; color: #555555; line-height: 1.6; margin: 0; }
+
+/* --- Right: Cinematic Visual --- */
+.vap-visual-col {
+    flex: 1;
+    position: relative;
+    display: flex;
+}
+
+.vap-image-box {
+    position: relative; width: 100%; height: 100%; min-height: 400px;
+    border-radius: 24px; overflow: hidden;
+    box-shadow: 0 25px 50px rgba(0,0,0,0.1);
+}
+
+.vap-img {
+    width: 100%; height: 100%; object-fit: cover;
+    transition: transform 1s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+.vap-image-box:hover .vap-img { transform: scale(1.05); }
+
+.vap-img-overlay {
+    position: absolute; inset: 0;
+    box-shadow: inset 0 0 0 1px rgba(255,255,255,0.2);
+    border-radius: 24px; pointer-events: none;
+}
+
+/* Glassmorphic Floating Badge */
+.vap-floating-badge {
+    position: absolute; bottom: 10px; left: 5px; /* Overlaps outside the image */
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(15px); -webkit-backdrop-filter: blur(15px);
+    border: 1px solid rgba(255,255,255,0.6);
+    padding: 16px 24px; border-radius: 20px;
+    display: flex; align-items: center; gap: 16px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+    z-index: 10; cursor: pointer; transition: transform 0.2s ease;
+}
+
+.vap-badge-icon { font-size: 32px; line-height: 1; }
+.vap-badge-text { display: flex; flex-direction: column; }
+.vap-badge-text strong { font-size: 1.4rem; font-weight: 800; color: #111; line-height: 1.1; font-family: var(--font-heading, sans-serif); }
+.vap-badge-text span { font-size: 0.85rem; color: #555; font-weight: 500; }
+
+/* Responsive */
+@media (max-width: 1024px) {
+    .vap-layout { flex-direction: column; gap: 50px; }
+    .vap-cards-col { flex: none; width: 100%; }
+    .vap-floating-badge { left: 20px; bottom: 20px; } /* Pull inside on tablet */
+}
+
+@media (max-width: 600px) {
+    .va-premium { padding: 80px 5%; }
+    .vap-heading { font-size: 1.6rem; }
+    .vap-card { padding: 30px 20px; }
+    .vap-card-title { font-size: 1.5rem; }
+    .vap-floating-badge { padding: 12px 16px; left: 10px; bottom: 10px; }
+    .vap-badge-icon { font-size: 24px; }
+    .vap-badge-text strong { font-size: 1.2rem; }
+}

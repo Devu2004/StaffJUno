@@ -1,0 +1,229 @@
+/* styles/footer.css */
+
+.section-premium-footer {
+    position: relative;
+    width: 100%;
+    background-color: #030303; /* Deepest black for contrast */
+    color: #ffffff;
+    padding: 100px 5% 40px 5%;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    overflow: hidden;
+}
+
+.footer-container {
+    max-width: 1300px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+}
+
+/* --- Top Grid --- */
+.footer-top-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1.5fr;
+    gap: 60px;
+    margin-bottom: 80px;
+}
+
+/* Brand Column */
+.f-logo-text {
+    font-size: 2rem;
+    font-family: var(--font-heading, 'Clash Display', sans-serif);
+    font-weight: 700;
+    margin: 0 0 20px 0;
+    color: var(--brand-red, #c82027);
+}
+
+.f-desc {
+    color: #a1a1aa;
+    font-size: 1rem;
+    line-height: 1.6;
+    max-width: 350px;
+    margin: 0 0 30px 0;
+}
+
+.f-socials {
+    display: flex;
+    gap: 15px;
+}
+
+.f-socials a {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: #fff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.f-socials a:hover {
+    background: #fff;
+    color: #030303;
+    border-color: #fff;
+}
+
+/* Link Columns */
+.f-links-col h4, .f-newsletter-col h4 {
+    color: #ffffff;
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin: 0 0 24px 0;
+}
+
+.f-links-col ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.f-links-col a {
+    color: #888888;
+    text-decoration: none;
+    font-size: 1rem;
+    transition: color 0.3s ease, transform 0.3s ease;
+    display: inline-block;
+}
+
+.f-links-col a:hover {
+    color: var(--brand-red, #c82027);
+    transform: translateX(5px);
+}
+
+/* Newsletter Column */
+.f-newsletter-col p {
+    color: #888888;
+    font-size: 0.95rem;
+    margin: 0 0 20px 0;
+    line-height: 1.5;
+}
+
+.f-form {
+    display: flex;
+    align-items: center;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+    padding-bottom: 10px;
+    transition: border-color 0.3s ease;
+}
+
+.f-form:focus-within {
+    border-color: var(--brand-red, #c82027);
+}
+
+.f-form input {
+    flex: 1;
+    background: transparent;
+    border: none;
+    color: #fff;
+    font-size: 1rem;
+    outline: none;
+}
+
+.f-form input::placeholder {
+    color: #555;
+}
+
+.f-form button {
+    background: transparent;
+    border: none;
+    color: #fff;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: transform 0.3s ease, color 0.3s ease;
+}
+
+.f-form button:hover {
+    color: var(--brand-red, #c82027);
+    transform: translateX(5px);
+}
+
+/* --- Massive Animated Text --- */
+.footer-massive-text {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: var(--font-heading, 'Clash Display', sans-serif);
+    font-size: 14vw; /* Screen-spanning responsive text */
+    font-weight: 800;
+    line-height: 0.8;
+    margin-bottom: 40px;
+    overflow: hidden;
+}
+
+.m-letter {
+    display: inline-block;
+    color: transparent;
+    -webkit-text-stroke: 1px rgba(255, 255, 255, 0.15); /* Stroke-only text initially */
+    transition: color 0.5s ease;
+    will-change: transform, opacity;
+}
+
+.m-letter.filled {
+    color: #ffffff; /* JS will trigger this fill */
+    -webkit-text-stroke: 0px;
+}
+
+.m-space {
+    width: 4vw; /* Space between STAFF and UNO */
+}
+
+/* --- Bottom Legal --- */
+.footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 30px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.footer-bottom p {
+    color: #666;
+    font-size: 0.9rem;
+    margin: 0;
+}
+
+.f-legal-links {
+    display: flex;
+    gap: 30px;
+}
+
+.f-legal-links a {
+    color: #666;
+    text-decoration: none;
+    font-size: 0.9rem;
+    transition: color 0.3s ease;
+}
+
+.f-legal-links a:hover {
+    color: #fff;
+}
+
+
+/* =========================================
+   RESPONSIVE GRID
+========================================= */
+@media (max-width: 1024px) {
+    .footer-top-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 50px;
+    }
+}
+
+@media (max-width: 600px) {
+    .section-premium-footer { padding: 80px 5% 30px 5%; }
+    .footer-top-grid { grid-template-columns: 1fr; gap: 40px; }
+    .footer-bottom { flex-direction: column; gap: 20px; text-align: center; }
+    .footer-massive-text { font-size: 18vw; justify-content: center; gap: 2px; }
+    .m-space { width: 3vw; }
+}

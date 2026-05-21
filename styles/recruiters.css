@@ -1,0 +1,233 @@
+/* styles/recruiters.css */
+
+.section-recruiters-aligned {
+    position: relative;
+    width: 100%;
+    background-color: var(--bg-dark, #050505);
+    padding: 120px 5%;
+    overflow: hidden;
+}
+
+.rec-aligned-container {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8vw; /* Safe breathing space */
+    max-width: 1300px;
+    margin: 0 auto;
+}
+
+/* --- Left Side: Pixel-Perfect UI Card --- */
+.roster-visual-col {
+    flex: 1 1 450px;
+    display: flex;
+    justify-content: center;
+}
+
+.roster-glass-card {
+    width: 100%;
+    max-width: 480px; /* Slight width adjustment for elegance */
+    background: rgba(255, 255, 255, 0.02);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 24px; /* Smoother corners */
+    box-shadow: 0 30px 60px rgba(0,0,0,0.5);
+    overflow: hidden;
+}
+
+.rgc-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 20px 32px; /* Matched padding with body */
+    background: rgba(255, 255, 255, 0.02);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.live-indicator { position: relative; width: 10px; height: 10px; }
+.live-dot { position: absolute; width: 10px; height: 10px; background: var(--brand-red, #c82027); border-radius: 50%; z-index: 2; }
+.live-ping { position: absolute; width: 10px; height: 10px; background: var(--brand-red, #c82027); border-radius: 50%; animation: ping 2s cubic-bezier(0, 0, 0.2, 1) infinite; }
+@keyframes ping { 75%, 100% { transform: scale(2.5); opacity: 0; } }
+
+.rgc-title { color: #fff; font-size: 0.95rem; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; }
+
+.rgc-body {
+    position: relative;
+    padding: 32px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px; /* Perfect spacing between rows */
+}
+
+/* PERFECT TIMELINE MATH:
+   Left padding = 32px.
+   Indicator width = 20px. Center of indicator = 32 + 10 = 42px.
+   Track width = 2px. To center track on 42px -> left: 41px.
+*/
+.timeline-track {
+    position: absolute;
+    left: 41px; 
+    top: 50px;
+    bottom: 50px;
+    width: 2px;
+    background: rgba(255, 255, 255, 0.06);
+    z-index: 1;
+}
+
+.timeline-fill {
+    width: 100%;
+    height: 0%;
+    background: linear-gradient(to bottom, var(--brand-red, #c82027), #ff4d4d);
+    box-shadow: 0 0 12px var(--brand-red, #c82027);
+    border-radius: 2px;
+}
+
+/* List Rows - Grid alignment for straight text */
+.cand-row {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    z-index: 2;
+    padding: 8px;
+    border-radius: 12px;
+    background: transparent;
+    border: 1px solid transparent;
+    transition: all 0.3s ease;
+}
+
+.cand-row:hover {
+    background: rgba(255, 255, 255, 0.03);
+    border-color: rgba(255, 255, 255, 0.05);
+    transform: translateX(6px);
+}
+
+.cand-indicator {
+    width: 20px; height: 20px; /* Fixed width container */
+    display: flex; justify-content: center; align-items: center;
+    flex-shrink: 0;
+}
+
+.c-dot {
+    width: 10px; height: 10px;
+    background: #333;
+    border-radius: 50%;
+    transition: all 0.4s ease;
+    margin-left: -1.07rem;
+    box-shadow: 0 0 0 2px #111; /* Creates a gap between line and dot */
+}
+
+.cand-row.active .c-dot {
+    background: var(--brand-red, #c82027);
+    box-shadow: 0 0 10px var(--brand-red, #c82027), 0 0 0 3px #111;
+}
+
+.cand-img {
+    width: 46px; height: 46px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 1px solid rgba(255,255,255,0.15);
+    flex-shrink: 0;
+}
+
+.cand-info { flex: 1; display: flex; flex-direction: column; justify-content: center; }
+.cand-info h4 { color: #fff; font-size: 1.1rem; margin: 0 0 4px 0; line-height: 1; }
+.cand-info p { color: #888; font-size: 0.85rem; margin: 0; line-height: 1; }
+
+.cand-badge {
+    background: rgba(255, 255, 255, 0.05);
+    color: #bbb;
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 6px 12px;
+    border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    transition: all 0.4s ease;
+}
+
+.cand-row.active .cand-badge {
+    background: rgba(39, 201, 63, 0.1);
+    color: #27c93f;
+    border-color: rgba(39, 201, 63, 0.2);
+}
+
+
+/* --- Right Side: Straight Text --- */
+.roster-text-col {
+    flex: 1 1 450px;
+    z-index: 10;
+}
+
+.r-title { 
+    font-size: clamp(3rem, 4vw, 4.5rem); 
+    line-height: 1.1; 
+    font-family: var(--font-heading, 'Clash Display', sans-serif); 
+    font-weight: 700; 
+    color: #ffffff; 
+    margin: 0; 
+}
+
+.r-subtitle {
+    font-size: clamp(1.3rem, 2vw, 1.6rem);
+    color: #dddddd;
+    font-weight: 500;
+    line-height: 1.4;
+    margin: 0;
+}
+
+.mt-20 { margin-top: 20px; }
+.mt-40 { margin-top: 40px; }
+
+.r-benefits { 
+    list-style: none; 
+    padding: 0; 
+    margin: 0; 
+    margin-top: 1rem;
+    display: flex; 
+    flex-direction: column; 
+    gap: 20px; 
+}
+
+.r-benefits li { 
+    display: flex; 
+    align-items: flex-start; /* Perfect top alignment */
+    gap: 16px; 
+}
+
+.red-dash { 
+    width: 16px; height: 3px; 
+    background: var(--brand-red, #c82027); 
+    border-radius: 4px; 
+    margin-top: 12px; /* Aligns with text baseline perfectly */
+    flex-shrink: 0; 
+}
+
+.r-benefits p { 
+    color: #a1a1aa; 
+    font-size: 1.1rem; 
+    line-height: 1.5; 
+    margin: 0;
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 1024px) {
+    .rec-aligned-container { flex-direction: column; gap: 50px; }
+    .roster-text-col { order: -1; text-align: left; width: 100%; }
+    .roster-visual-col { width: 100%; }
+}
+
+@media (max-width: 600px) {
+    .section-recruiters-aligned { padding: 80px 5%; }
+    .rgc-body { padding: 24px 20px; gap: 20px; }
+    
+    /* Re-calc timeline for mobile padding: 20 + 10 = 30. Left = 29px */
+    .timeline-track { left: 29px; }
+    
+    .cand-row { padding: 8px 4px; gap: 12px; }
+    .cand-badge { display: none; } /* Drop badge to keep text straight on small screens */
+}

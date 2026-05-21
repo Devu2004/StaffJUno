@@ -1,0 +1,120 @@
+/* styles/recruiters/how-it-works-recruiters.css */
+
+.hiwr-section {
+    position: relative;
+    width: 100%;
+    background-color: #ffffff;
+    padding: 120px 5%;
+    overflow: hidden;
+}
+
+.hiwr-container { max-width: 1280px; margin: 0 auto; }
+
+/* Header */
+.hiwr-header { text-align: center; margin-bottom: 80px; }
+.hiwr-title {
+    font-size: clamp(2.8rem, 4vw, 3.8rem);
+    font-family: var(--font-heading, 'Clash Display', sans-serif);
+    font-weight: 700; color: #111111; margin: 0 0 15px 0;
+}
+.hiwr-subtitle { font-size: clamp(1.1rem, 1.5vw, 1.25rem); color: #555555; margin: 0; }
+
+/* Zigzag Wrapper */
+.hiwr-zigzag-wrapper { display: flex; flex-direction: column; gap: 40px; }
+
+/* Individual Row */
+.hiwr-row {
+    display: flex;
+    align-items: center;
+    border-radius: 30px;
+    padding: 60px;
+    gap: 60px;
+    transition: transform 0.4s ease;
+}
+
+.hiwr-row:hover { transform: translateY(-5px); }
+
+/* The Reverse Class for Zigzag */
+.hiwr-row.reverse { flex-direction: row-reverse; }
+
+/* Content Side */
+.hiwr-content { flex: 1; display: flex; flex-direction: column; align-items: flex-start; }
+
+.hiwr-badge {
+    font-size: 0.9rem; font-weight: 700;
+    padding: 8px 16px; border-radius: 50px;
+    margin-bottom: 24px; text-transform: uppercase; letter-spacing: 0.05em;
+    background: #ffffff; box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+}
+
+.hiwr-step-title {
+    font-size: 2.2rem; font-family: var(--font-heading, sans-serif);
+    font-weight: 700; color: #111111; margin: 0 0 16px 0; line-height: 1.2;
+}
+
+.hiwr-step-desc { font-size: 1.1rem; color: #444444; line-height: 1.6; margin: 0; max-width: 90%; }
+
+/* Image Side */
+.hiwr-visual {
+    flex: 1;
+    position: relative;
+    border-radius: 20px;
+    overflow: hidden;
+    aspect-ratio: 4 / 3;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+}
+
+.hiwr-img {
+    width: 100%; height: 110%; /* Extra for parallax */
+    object-fit: cover;
+    transform-origin: center;
+}
+
+/* Floating Icon mimicking the screenshot's graphic */
+.hiwr-floating-icon {
+    position: absolute; bottom: -20px; left: -20px;
+    width: 80px; height: 80px;
+    background: #ffffff; border-radius: 20px;
+    display: flex; justify-content: center; align-items: center;
+    font-size: 36px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+}
+.hiwr-row.reverse .hiwr-floating-icon { left: auto; right: -20px; }
+
+/* The Specific Background Colors (Premium Pastels) */
+.color-cyan { background-color: #f0fbfa; }
+.color-cyan .hiwr-badge { color: #009688; }
+
+.color-peach { background-color: #fff5f2; }
+.color-peach .hiwr-badge { color: #e64a19; }
+
+.color-lavender { background-color: #f6f4fa; }
+.color-lavender .hiwr-badge { color: #673ab7; }
+
+.color-yellow { background-color: #fffde7; }
+.color-yellow .hiwr-badge { color: #f57f17; }
+
+/* Action Button in Step 4 */
+.hiwr-btn {
+    display: inline-flex; align-items: center;
+    background: #111111; color: #ffffff;
+    padding: 14px 32px; border-radius: 50px;
+    font-size: 1.05rem; font-weight: 600; text-decoration: none;
+    margin-top: 30px; transition: all 0.3s ease;
+}
+.hiwr-btn:hover { background: var(--brand-red, #c82027); transform: translateY(-3px); }
+
+/* Responsive */
+@media (max-width: 1024px) {
+    .hiwr-row { padding: 40px; gap: 40px; }
+    .hiwr-step-title { font-size: 1.8rem; }
+}
+
+@media (max-width: 768px) {
+    /* Stack normally on mobile */
+    .hiwr-row, .hiwr-row.reverse { flex-direction: column; padding: 30px 20px; gap: 30px; text-align: center; }
+    .hiwr-content { align-items: center; }
+    .hiwr-step-desc { max-width: 100%; }
+    .hiwr-visual { width: 100%; }
+    .hiwr-floating-icon { bottom: 10px; left: 10px; right: auto !important; width: 60px; height: 60px; font-size: 28px; }
+}

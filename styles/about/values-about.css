@@ -1,0 +1,126 @@
+/* styles/about/values-about.css */
+
+.val-section {
+    position: relative;
+    width: 100%;
+    background-color: #faf9f6; /* Matching the premium soft beige from Vision section */
+    padding: 120px 5%;
+    overflow: hidden;
+}
+
+/* Subtle concentric circles pattern on the left (mimicking screenshot) */
+.val-bg-pattern {
+    position: absolute;
+    top: 50%;
+    left: -10%;
+    transform: translateY(-50%);
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(circle, transparent 30%, rgba(200, 32, 39, 0.03) 31%, transparent 32%),
+                radial-gradient(circle, transparent 40%, rgba(200, 32, 39, 0.03) 41%, transparent 42%),
+                radial-gradient(circle, transparent 50%, rgba(200, 32, 39, 0.03) 51%, transparent 52%);
+    z-index: 0;
+    pointer-events: none;
+}
+
+.val-container {
+    position: relative;
+    z-index: 10;
+    max-width: 1300px;
+    margin: 0 auto;
+}
+
+/* Header */
+.val-header {
+    text-align: center;
+    margin-bottom: 70px;
+}
+
+.val-title {
+    font-size: clamp(2.8rem, 4.5vw, 4rem);
+    font-family: var(--font-heading, 'Clash Display', sans-serif);
+    font-weight: 700;
+    color: #111111;
+    margin: 0;
+}
+
+/* --- The 6-Card Grid --- */
+.val-grid {
+    display: grid;
+    /* Responsive grid: fits as many 320px cards as possible */
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 30px;
+    align-items: stretch; /* Forces equal height for all cards in a row */
+}
+
+/* Premium Card Design */
+.val-card {
+    background: #ffffff;
+    border: 1px solid rgba(0, 0, 0, 0.06);
+    border-radius: 20px;
+    padding: 40px 35px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.02);
+    cursor: default;
+    height: 100%;
+}
+
+.val-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 40px rgba(200, 32, 39, 0.08); /* Soft brand red shadow */
+    border-color: rgba(200, 32, 39, 0.2);
+}
+
+/* Icon Box */
+.val-icon-box {
+    width: 64px;
+    height: 64px;
+    font-size: 32px;
+    background: #fdf5f5; /* Light red tint */
+    border: 1px solid rgba(200, 32, 39, 0.1);
+    border-radius: 16px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 24px;
+    flex-shrink: 0;
+    transition: transform 0.4s ease, background 0.4s ease;
+}
+
+.val-card:hover .val-icon-box {
+    transform: scale(1.1) rotate(-5deg);
+    background: rgba(200, 32, 39, 0.1);
+}
+
+/* Typography */
+.val-card-title {
+    font-size: 1.3rem;
+    font-family: var(--font-heading, sans-serif);
+    font-weight: 700;
+    color: #111111;
+    margin: 0 0 16px 0;
+    line-height: 1.4;
+}
+
+.val-card-desc {
+    font-size: 1rem;
+    color: #555555;
+    line-height: 1.6;
+    margin: 0;
+    flex-grow: 1; /* Pushes content down properly */
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .val-card { padding: 35px 25px; }
+}
+
+@media (max-width: 600px) {
+    .val-section { padding: 80px 5%; }
+    .val-bg-pattern { display: none; } /* Hide pattern on mobile for clean look */
+    .val-title { font-size: 2.5rem; }
+    .val-card { padding: 30px 20px; }
+}

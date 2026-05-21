@@ -1,0 +1,140 @@
+/* styles/hero.css */
+
+.hero-webgl-pro {
+    position: relative;
+    width: 100%;
+    min-height: 100vh;
+    background-color: #050505; /* Deep, professional black */
+    overflow: hidden;
+    display: flex;
+    align-items: center; /* Center content vertically */
+}
+
+/* The Canvas Container */
+#webgl-terrain {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    pointer-events: auto; /* Allow mouse interaction with Three.js */
+}
+
+/* Gradient overlay to ensure text is always readable over the WebGL */
+.hero-webgl-pro::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, rgba(5,5,5,0.9) 0%, rgba(5,5,5,0.4) 50%, rgba(5,5,5,0.1) 100%);
+    z-index: 2;
+    pointer-events: none;
+}
+
+.hero-content-pro {
+    position: relative;
+    z-index: 10;
+    width: 100%;
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 100px 5% 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    pointer-events: none; /* Let mouse pass through to WebGL */
+}
+
+/* Re-enable clicking for buttons and cards */
+.cta-wrap a, .hero-cards-side {
+    pointer-events: auto;
+}
+
+/* --- Left Typography --- */
+.hero-text-side {
+    flex: 1;
+    max-width: 650px;
+}
+
+.overflow-hidden {
+    overflow: hidden;
+}
+
+.hero-title-pro {
+    font-size: clamp(3.5rem, 6vw, 7rem);
+    line-height: 1;
+    font-family: var(--font-heading);
+    font-weight: 700;
+    color: #fff;
+    margin: 0;
+    letter-spacing: -0.03em;
+    will-change: transform;
+}
+
+.text-accent {
+    color: var(--brand-red);
+}
+
+.hero-subtitle-pro {
+    font-size: clamp(1.05rem, 1.2vw, 1.2rem);
+    color: #a1a1aa;
+    line-height: 1.6;
+    margin-top: 30px;
+    max-width: 500px;
+}
+
+.mt-40 { margin-top: 40px; }
+
+/* --- Right Glass Cards --- */
+.hero-cards-side {
+    flex: 0.8;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+}
+
+.stat-card-glass {
+    background: rgba(255, 255, 255, 0.03);
+    backdrop-filter: blur(24px); /* Heavy frosted glass */
+    -webkit-backdrop-filter: blur(24px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 16px;
+    padding: 40px 30px;
+    transition: transform 0.4s cubic-bezier(0.25, 1, 0.5, 1), background 0.4s ease;
+    box-shadow: 0 30px 60px rgba(0,0,0,0.4);
+}
+
+.stat-card-glass:hover {
+    transform: translateY(-10px);
+    background: rgba(255, 255, 255, 0.06);
+    border-color: rgba(200, 32, 39, 0.3); /* Subtle red border on hover */
+}
+
+.stat-glass-num {
+    font-size: clamp(2rem, 3vw, 3rem);
+    color: #fff;
+    font-family: var(--font-heading);
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.stat-glass-lbl {
+    font-size: 0.9rem;
+    color: #a1a1aa;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+    .hero-content-pro { flex-direction: column; align-items: flex-start; }
+    .hero-text-side { margin-bottom: 60px; }
+    .hero-cards-side { width: 100%; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    .stat-card-glass { padding: 24px; }
+    .hero-webgl-pro::after { background: linear-gradient(180deg, rgba(5,5,5,0.9) 0%, rgba(5,5,5,0.7) 100%); }
+}
+
+@media (max-width: 768px) {
+    .hero-cards-side { grid-template-columns: repeat(2, 1fr); }
+    .cta-wrap { display: flex; flex-direction: column; gap: 16px; }
+    .cta-wrap a { margin-left: 0 !important; text-align: center; }
+}

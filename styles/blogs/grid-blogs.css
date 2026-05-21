@@ -1,0 +1,116 @@
+/* styles/blogs/grid-blogs.css */
+
+.bg-section {
+    position: relative; width: 100%;
+    /* Seamless transition from Hero Dark */
+    background-color: #0a0a0c; 
+    padding: 60px 5% 120px 5%;
+}
+
+.bg-container { max-width: 1400px; margin: 0 auto; }
+
+/* --- Top Bar: Search & Filters --- */
+.bg-topbar {
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 30px; margin-bottom: 60px;
+    padding-bottom: 30px; border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+
+.bg-search-box {
+    position: relative; width: 100%; max-width: 350px;
+}
+.bg-search-input {
+    width: 100%; background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.1); border-radius: 50px;
+    padding: 14px 20px 14px 45px; color: #ffffff; font-size: 1rem;
+    transition: all 0.3s ease;
+}
+.bg-search-input:focus {
+    outline: none; border-color: var(--brand-red, #c82027);
+    background: rgba(200, 32, 39, 0.05);
+}
+.bg-search-icon {
+    position: absolute; left: 16px; top: 50%; transform: translateY(-50%);
+    width: 18px; height: 18px; color: #888888; pointer-events: none;
+}
+
+.bg-filters { display: flex; flex-wrap: wrap; gap: 12px; }
+.bg-filter-btn {
+    background: transparent; border: 1px solid rgba(255,255,255,0.15);
+    color: #dddddd; padding: 10px 24px; border-radius: 50px;
+    font-size: 0.95rem; cursor: pointer; transition: all 0.3s ease;
+}
+.bg-filter-btn:hover { background: rgba(255,255,255,0.05); color: #ffffff; border-color: rgba(255,255,255,0.3); }
+.bg-filter-btn.active {
+    background: var(--brand-red, #c82027); border-color: var(--brand-red, #c82027);
+    color: #ffffff; font-weight: 600;
+}
+
+/* --- The 3-Column Grid --- */
+.bg-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+    gap: 40px; margin-bottom: 80px;
+}
+
+/* Premium Dark Cards */
+.bg-card {
+    display: flex; flex-direction: column;
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 20px; overflow: hidden;
+    transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+.bg-card:hover {
+    transform: translateY(-8px);
+    border-color: rgba(200, 32, 39, 0.3);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.5), 0 0 40px rgba(200, 32, 39, 0.05);
+}
+
+.bg-card-img-link { display: block; width: 100%; position: relative; }
+.bg-card-img-wrapper {
+    position: relative; width: 100%; aspect-ratio: 16 / 10;
+    overflow: hidden; background: #1a1a1c;
+}
+.bg-card-img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s ease; }
+.bg-card:hover .bg-card-img { transform: scale(1.08); }
+
+.bg-card-badge {
+    position: absolute; top: 16px; left: 16px;
+    background: rgba(20,20,22,0.8); backdrop-filter: blur(5px); -webkit-backdrop-filter: blur(5px);
+    color: #ffffff; padding: 6px 14px; border-radius: 50px;
+    font-size: 0.8rem; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase;
+}
+
+.bg-card-content { padding: 30px; display: flex; flex-direction: column; flex-grow: 1; }
+.bg-card-title { margin: 0 0 16px 0; }
+.bg-card-title a {
+    font-size: 1.4rem; font-family: var(--font-heading, sans-serif); font-weight: 700;
+    color: #ffffff; text-decoration: none; line-height: 1.3; transition: color 0.3s;
+}
+.bg-card-title a:hover { color: var(--brand-red, #c82027); }
+
+.bg-card-desc { font-size: 1rem; color: #a0a0a0; line-height: 1.6; margin: 0 0 24px 0; flex-grow: 1; }
+
+.bg-read-more {
+    font-size: 0.95rem; font-weight: 600; color: var(--brand-red, #c82027);
+    text-decoration: none; transition: color 0.3s; align-self: flex-start;
+}
+.bg-read-more:hover { color: #ff333a; }
+
+/* Load More Button */
+.bg-load-more-wrapper { display: flex; justify-content: center; }
+.bg-load-more-btn {
+    background: transparent; border: 1px solid rgba(255,255,255,0.2);
+    color: #ffffff; padding: 16px 40px; border-radius: 50px;
+    font-size: 1.1rem; font-weight: 600; cursor: pointer; transition: all 0.3s ease;
+}
+.bg-load-more-btn:hover { background: #ffffff; color: #111111; transform: translateY(-3px); }
+
+/* Responsive */
+@media (max-width: 768px) {
+    .bg-topbar { flex-direction: column; align-items: flex-start; gap: 20px; }
+    .bg-search-box { max-width: 100%; }
+    .bg-grid { grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 30px; }
+    .bg-card-content { padding: 20px; }
+}

@@ -1,0 +1,185 @@
+/* styles/faqs.css */
+
+.section-faqs-premium {
+    position: relative;
+    width: 100%;
+    background-color: var(--bg-dark, #050505);
+    padding: 140px 5%;
+    overflow: hidden;
+}
+
+.faq-container {
+    display: flex;
+    align-items: flex-start;
+    gap: 8vw;
+    max-width: 1300px;
+    margin: 0 auto;
+}
+
+/* --- Left Side: Sticky Header --- */
+.faq-left-col {
+    flex: 0 0 35%; /* Takes 35% of the width */
+    position: relative;
+}
+
+.faq-sticky-box {
+    position: sticky;
+    top: 150px; /* Sticks 150px from the top of the viewport */
+}
+
+.faq-title {
+    font-size: clamp(4rem, 6vw, 6rem);
+    font-family: var(--font-heading, 'Clash Display', sans-serif);
+    font-weight: 700;
+    color: #ffffff;
+    line-height: 1;
+    margin: 0 0 24px 0;
+}
+
+.faq-subtitle {
+    font-size: 1.15rem;
+    color: #a1a1aa;
+    line-height: 1.6;
+    margin: 0;
+    max-width: 300px;
+}
+
+.faq-glow-orb {
+    position: absolute;
+    top: -50px;
+    left: -50px;
+    width: 200px;
+    height: 200px;
+    background: var(--brand-red, #c82027);
+    filter: blur(100px);
+    opacity: 0.15;
+    z-index: -1;
+    pointer-events: none;
+}
+
+/* --- Right Side: Interactive List --- */
+.faq-right-col {
+    flex: 1;
+    width: 100%;
+}
+
+.faq-list {
+    display: flex;
+    flex-direction: column;
+}
+
+.faq-item {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    transition: border-color 0.4s ease;
+}
+
+.faq-item:first-child {
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.faq-item:hover {
+    border-color: rgba(200, 32, 39, 0.5); /* Brand red border on hover */
+}
+
+/* Question Button */
+.faq-question {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 35px 0;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    text-align: left;
+    transition: transform 0.4s ease;
+}
+
+.faq-item:hover .faq-question {
+    transform: translateX(10px); /* Smooth slide right on hover */
+}
+
+.faq-question h3 {
+    font-size: clamp(1.2rem, 2vw, 1.6rem);
+    font-weight: 500;
+    color: #ffffff;
+    margin: 0;
+    padding-right: 20px;
+    transition: color 0.3s ease;
+}
+
+.faq-item.active .faq-question h3 {
+    color: var(--brand-red, #c82027); /* Highlight active question */
+}
+
+/* Animated Plus/Cross Icon */
+.faq-icon {
+    position: relative;
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+}
+
+.icon-line {
+    position: absolute;
+    background-color: #ffffff;
+    border-radius: 2px;
+    transition: transform 0.5s cubic-bezier(0.165, 0.84, 0.44, 1), background-color 0.3s ease;
+}
+
+.icon-line.horizontal {
+    top: 50%; left: 0;
+    width: 100%; height: 2px;
+    transform: translateY(-50%);
+}
+
+.icon-line.vertical {
+    top: 0; left: 50%;
+    width: 2px; height: 100%;
+    transform: translateX(-50%);
+}
+
+/* When Active, rotate to form an X */
+.faq-item.active .icon-line { background-color: var(--brand-red, #c82027); }
+.faq-item.active .icon-line.horizontal { transform: translateY(-50%) rotate(45deg); }
+.faq-item.active .icon-line.vertical { transform: translateX(-50%) rotate(45deg); }
+
+/* Hidden Answer Box */
+.faq-answer {
+    /* Height and opacity handled by GSAP */
+    height: 0;
+    opacity: 0;
+    overflow: hidden;
+}
+
+.answer-inner {
+    padding-bottom: 35px; /* Spacing inside the open accordion */
+}
+
+.answer-inner p {
+    font-size: 1.1rem;
+    color: #a1a1aa;
+    line-height: 1.6;
+    margin: 0;
+    max-width: 90%;
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+@media (max-width: 1024px) {
+    .faq-container { flex-direction: column; gap: 40px; }
+    .faq-left-col { flex: 0 0 auto; width: 100%; }
+    /* Disable sticky on mobile/tablet */
+    .faq-sticky-box { position: relative; top: 0; }
+    .faq-title { margin-bottom: 10px; }
+    .faq-subtitle { max-width: 100%; }
+}
+
+@media (max-width: 600px) {
+    .section-faqs-premium { padding: 80px 5%; }
+    .faq-question { padding: 25px 0; }
+    .faq-question h3 { font-size: 1.15rem; }
+    .answer-inner p { font-size: 1rem; max-width: 100%; }
+    .faq-item:hover .faq-question { transform: none; } /* Disable slide on mobile */
+}

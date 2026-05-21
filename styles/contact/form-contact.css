@@ -1,0 +1,184 @@
+/* styles/contact/form-contact.css */
+
+.cf-section {
+    position: relative;
+    width: 100%;
+    background-color: #ffffff;
+    padding: 100px 5%;
+}
+
+.cf-container {
+    max-width: 1300px;
+    margin: 0 auto;
+}
+
+.cf-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: stretch;
+}
+
+/* --- LEFT: Form Column --- */
+.cf-form-col {
+    display: flex;
+    flex-direction: column;
+}
+
+.cf-title {
+    font-size: clamp(2.5rem, 4vw, 3.2rem);
+    font-family: var(--font-heading, 'Clash Display', sans-serif);
+    font-weight: 700;
+    color: #111111;
+    margin: 0 0 16px 0;
+}
+
+.cf-desc {
+    font-size: 1.05rem;
+    color: #555555;
+    line-height: 1.6;
+    margin: 0 0 40px 0;
+    max-width: 480px;
+}
+
+.cf-form {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.cf-input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.cf-label {
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: #333333;
+}
+
+.cf-req {
+    color: var(--brand-red, #c82027);
+}
+
+/* Inputs & Textarea */
+.cf-input, .cf-textarea {
+    width: 100%;
+    padding: 16px 20px;
+    background: #ffffff;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    font-size: 1rem;
+    color: #111111;
+    font-family: 'Inter', sans-serif;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.cf-input::placeholder, .cf-textarea::placeholder {
+    color: #999999;
+}
+
+.cf-input:focus, .cf-textarea:focus {
+    outline: none;
+    border-color: var(--brand-red, #c82027);
+    box-shadow: 0 0 0 4px rgba(200, 32, 39, 0.1);
+}
+
+.cf-textarea {
+    min-height: 150px;
+    resize: vertical;
+}
+
+/* Custom Phone Wrapper (Matches Screenshot) */
+.cf-phone-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.cf-phone-prefix {
+    position: absolute;
+    left: 1px;
+    top: 1px;
+    bottom: 1px;
+    background: #f9f9f9;
+    border-right: 1px solid #e0e0e0;
+    border-radius: 8px 0 0 8px;
+    padding: 0 15px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+}
+
+.cf-phone-prefix svg {
+    width: 16px;
+    height: 16px;
+    color: #555;
+}
+
+.cf-input-phone {
+    padding-left: 90px; /* Make room for the prefix */
+}
+
+/* Submit Button */
+.cf-submit-btn {
+    background: #b71c1c; /* Deep Red matching screenshot */
+    color: #ffffff;
+    border: none;
+    border-radius: 50px;
+    padding: 18px 32px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-top: 10px;
+}
+
+.cf-submit-btn:hover {
+    background: var(--brand-red, #c82027);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px rgba(200, 32, 39, 0.2);
+}
+
+/* --- RIGHT: Map Column --- */
+.cf-map-col {
+    position: relative;
+    width: 100%;
+    min-height: 400px;
+}
+
+.cf-map-wrapper {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.08);
+}
+
+.cf-map-overlay {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    box-shadow: inset 0 0 0 1px rgba(0,0,0,0.05);
+    border-radius: 20px;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+    .cf-grid { gap: 40px; }
+}
+
+@media (max-width: 768px) {
+    .cf-grid { grid-template-columns: 1fr; }
+    .cf-map-col { min-height: 350px; order: -1; } /* Map comes above form on mobile */
+}
+
+@media (max-width: 600px) {
+    .cf-section { padding: 60px 5%; }
+    .cf-title { font-size: 2.5rem; }
+    .cf-submit-btn { width: 100%; }
+}

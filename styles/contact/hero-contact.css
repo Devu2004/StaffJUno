@@ -1,0 +1,192 @@
+/* styles/contact/hero-contact.css */
+
+.hcu-hero {
+    position: relative;
+    width: 100%;
+    background-color: transparent; /* FIX: White background hata diya hai */
+    padding: 160px 5% 80px 5%; /* Space for Navbar */
+    min-height: 70vh;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+}
+
+/* Subtle Tech Grid Background */
+.hcu-bg-grid {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    background-size: 40px 40px;
+    background-image: 
+        linear-gradient(to right, rgba(0, 0, 0, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(0, 0, 0, 0.03) 1px, transparent 1px);
+    mask-image: radial-gradient(circle at center, black 20%, transparent 80%);
+    -webkit-mask-image: radial-gradient(circle at center, black 40%, transparent 80%);
+}
+
+.hcu-container {
+    position: relative;
+    z-index: 10;
+    width: 100%;
+    max-width: 1300px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 60px;
+}
+
+/* --- LEFT: Content --- */
+.hcu-content-col {
+    flex: 1.2;
+    padding-bottom: 20px;
+}
+
+.hcu-badge {
+    display: inline-block;
+    padding: 8px 16px;
+    background: rgba(200, 32, 39, 0.08);
+    color: var(--brand-red, #c82027);
+    border-radius: 50px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 24px;
+    border: 1px solid rgba(200, 32, 39, 0.15);
+}
+
+.hcu-text-mask {
+    overflow: hidden;
+    padding-bottom: 5px;
+}
+
+.hcu-title {
+    font-size: clamp(3rem, 5.5vw, 5rem);
+    font-family: var(--font-heading, 'Clash Display', sans-serif);
+    font-weight: 700;
+    color: #8b8787;
+    margin: 0;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+}
+
+.hcu-desc {
+    font-size: clamp(1.1rem, 1.5vw, 1.25rem);
+    color: #555555;
+    line-height: 1.6;
+    margin: 30px 0 0 0;
+    max-width: 500px;
+}
+
+/* --- RIGHT: Capsule Visual --- */
+.hcu-visual-col {
+    flex: 0.8;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 500px;
+}
+
+/* The Beautiful Capsule Shape */
+.hcu-capsule-wrapper {
+    width: 100%;
+    max-width: 380px;
+    aspect-ratio: 1 / 1.4; /* Tall pill shape */
+    border-radius: 300px; /* Forces capsule shape */
+    overflow: hidden;
+    position: relative;
+    box-shadow: 0 30px 60px rgba(0,0,0,0.15);
+    border: 8px solid #ffffff; /* Thick white premium border */
+}
+
+.hcu-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.8s ease;
+}
+
+.hcu-capsule-wrapper:hover .hcu-img {
+    transform: scale(1.05);
+}
+
+.hcu-capsule-overlay {
+    position: absolute; inset: 0;
+    box-shadow: inset 0 0 0 1px rgba(0,0,0,0.05);
+    border-radius: 300px;
+    pointer-events: none;
+}
+
+/* --- Floating Glass Badges --- */
+.hcu-glass-badge {
+    position: absolute;
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    padding: 16px 24px;
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.08);
+    z-index: 20;
+}
+
+.badge-1 {
+    top: 10%;
+    left: -15%;
+}
+
+.badge-2 {
+    bottom: 15%;
+    right: -20%;
+}
+
+.badge-icon {
+    font-size: 32px;
+    line-height: 1;
+}
+
+.badge-text {
+    display: flex;
+    flex-direction: column;
+}
+
+.badge-text strong {
+    font-size: 1.1rem;
+    font-family: var(--font-heading, sans-serif);
+    font-weight: 700;
+    color: #111111;
+}
+
+.badge-text span {
+    font-size: 0.85rem;
+    color: #666666;
+    font-weight: 500;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+    .hcu-container { gap: 40px; }
+    .badge-1 { left: -5%; }
+    .badge-2 { right: -5%; }
+}
+
+@media (max-width: 768px) {
+    .hcu-hero { padding-top: 130px; text-align: center; }
+    .hcu-container { flex-direction: column; }
+    .hcu-content-col { display: flex; flex-direction: column; align-items: center; }
+    .hcu-desc { margin: 20px auto 0 auto; }
+    .hcu-visual-col { width: 100%; margin-top: 30px; }
+    .badge-1 { top: 0; left: 0; padding: 12px 16px; }
+    .badge-2 { bottom: 0; right: 0; padding: 12px 16px; }
+}
+
+@media (max-width: 600px) {
+    .hcu-title { font-size: 3.2rem; }
+    .hcu-capsule-wrapper { max-width: 300px; border-width: 5px; }
+    .badge-icon { font-size: 24px; }
+}

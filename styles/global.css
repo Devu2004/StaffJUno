@@ -1,0 +1,99 @@
+:root {
+    /* Color Palette */
+    --bg-color: #0a0a0a; /* Deep, premium dark background */
+    --text-main: #f4f4f5; /* Off-white for readability */
+    --text-muted: #a1a1aa; /* Secondary text */
+    --accent-color: #c82027; /* Updated to Staff Uno's primary red for cursor and accents */
+    --brand-red: #c82027; /* Staff Uno's primary red */
+    --brand-red-hover: #a3181e;
+    
+    /* Typography */
+    --font-heading: 'Clash Display', sans-serif;
+    --font-body: 'Inter', sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    width: 100%;
+    min-height: 100vh;
+    background-color: var(--bg-color);
+    color: var(--text-main);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden; /* Prevent horizontal scrolling bugs */
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+    font-weight: 600;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+    cursor: none; /* Hide default cursor for links once custom cursor is active */
+}
+
+ul {
+    list-style: none;
+}
+
+/* Custom Cursor Base Styling */
+.custom-cursor {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 16px;
+    height: 16px;
+    background: var(--accent-color);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9999;
+    transform: translate(-50%, -50%);
+    mix-blend-mode: difference;
+    transition: transform 0.1s ease-out, width 0.3s, height 0.3s;
+}
+
+/* Premium Button Globals */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 24px;
+    border-radius: 50px; /* Pill shape from the screenshot */
+    font-size: 0.95rem;
+    font-weight: 500;
+    transition: all 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+    position: relative;
+    overflow: hidden;
+    z-index: 1;
+    cursor: none; /* Let the custom cursor handle it */
+}
+
+.btn-primary {
+    background-color: var(--brand-red);
+    color: #fff;
+    border: 1px solid var(--brand-red);
+}
+
+.btn-primary:hover {
+    background-color: var(--brand-red-hover);
+    border-color: var(--brand-red-hover);
+    transform: translateY(-2px);
+}
+
+.btn-outline {
+    background-color: transparent;
+    color: var(--text-main);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.btn-outline:hover {
+    border-color: #fff;
+    background-color: rgba(255, 255, 255, 0.1);
+}

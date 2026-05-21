@@ -1,0 +1,117 @@
+/* styles/individuals/outcomes.css */
+
+.section-outcomes-grid {
+    position: relative;
+    width: 100%;
+    background-color: #faf9f6; /* Premium off-white base */
+    padding: 120px 5%;
+    overflow: hidden;
+}
+
+.outg-container { max-width: 1280px; margin: 0 auto; }
+
+/* Header */
+.outg-header { text-align: center; margin-bottom: 70px; }
+.outg-title { font-size: clamp(3rem, 5vw, 4rem); font-family: var(--font-heading, 'Clash Display', sans-serif); font-weight: 700; color: #111111; margin: 0 0 15px 0; letter-spacing: -0.02em; }
+.outg-subtitle { font-size: clamp(1.1rem, 1.5vw, 1.25rem); color: #555555; margin: 0; }
+
+/* Grid Wrapper - Creates the outer border and rounded corners */
+.outg-wrapper {
+    border-radius: 24px;
+    border: 1px solid rgba(0, 0, 0, 0.06);
+    overflow: hidden;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.03);
+}
+
+/* The Grid - Gap 1px trick for perfect inner borders */
+.outg-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1px; /* This creates the sharp border lines */
+    background: rgba(0, 0, 0, 0.06); /* Border color */
+}
+
+/* Individual Grid Cell */
+.outg-item {
+    position: relative;
+    background: #ffffff; /* Card color */
+    padding: 60px 50px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    cursor: default;
+}
+
+/* Premium Background Sweep on Hover */
+.outg-hover-sweep {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(200, 32, 39, 0.03) 0%, transparent 100%);
+    opacity: 0;
+    transition: opacity 0.5s ease;
+    pointer-events: none;
+}
+
+.outg-item:hover .outg-hover-sweep { opacity: 1; }
+
+.outg-content { position: relative; z-index: 10; display: flex; flex-direction: column; flex: 1; }
+
+/* Massive Architectural Number */
+.outg-num {
+    font-size: 4rem;
+    font-family: var(--font-heading, sans-serif);
+    font-weight: 700;
+    color: #f0f0f0; /* Very light initially */
+    line-height: 1;
+    margin-bottom: 30px;
+    transition: color 0.4s ease, transform 0.4s ease;
+}
+
+.outg-item:hover .outg-num {
+    color: var(--brand-red, #c82027);
+    transform: translateX(10px); /* Subtle shift right */
+}
+
+/* Typography */
+.outg-item-title {
+    font-size: 1.6rem; font-family: var(--font-heading, sans-serif); font-weight: 700;
+    color: #111111; margin: 0 0 16px 0; line-height: 1.2;
+}
+
+.outg-item-desc {
+    font-size: 1rem; color: #555555; line-height: 1.6; margin: 0 0 30px 0; flex: 1;
+}
+
+/* Vercel Style Pills */
+.outg-tags { display: flex; flex-wrap: wrap; gap: 10px; }
+
+.outg-tag {
+    font-size: 0.85rem; font-weight: 500; color: #444;
+    padding: 8px 16px;
+    background: #f8f8f8;
+    border: 1px solid rgba(0,0,0,0.05);
+    border-radius: 100px;
+    transition: all 0.3s ease;
+}
+
+.outg-item:hover .outg-tag {
+    background: rgba(200, 32, 39, 0.05);
+    border-color: rgba(200, 32, 39, 0.15);
+    color: var(--brand-red, #c82027);
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+    .outg-item { padding: 40px 30px; }
+}
+
+@media (max-width: 768px) {
+    .outg-grid { grid-template-columns: 1fr; } /* Stacks nicely on tablet/mobile */
+    .outg-num { font-size: 3rem; margin-bottom: 20px; }
+}
+
+@media (max-width: 600px) {
+    .section-outcomes-grid { padding: 80px 5%; }
+    .outg-item { padding: 30px 20px; }
+    .outg-item-title { font-size: 1.4rem; }
+}

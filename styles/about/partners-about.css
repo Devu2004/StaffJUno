@@ -1,0 +1,110 @@
+/* styles/about/partners-about.css */
+
+.pa-section {
+    position: relative;
+    width: 100%;
+    background-color: #ffffff; /* Clean white background */
+    padding: 100px 5%;
+    overflow: hidden;
+    border-bottom: 1px solid rgba(0,0,0,0.05); /* Soft separator before CTA */
+}
+
+.pa-container {
+    max-width: 1440px;
+    margin: 0 auto;
+}
+
+/* Header */
+.pa-title {
+    text-align: center;
+    font-size: clamp(1.5rem, 2.5vw, 2rem);
+    font-family: var(--font-heading, 'Clash Display', sans-serif);
+    font-weight: 600;
+    color: #111111;
+    margin: 0 0 60px 0;
+}
+
+/* --- Infinite Marquee Magic --- */
+.pa-marquee-wrapper {
+    display: flex;
+    overflow: hidden;
+    user-select: none;
+    gap: 80px; /* Gap between tracks */
+    /* Fades the left and right edges for a premium look */
+    mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+    -webkit-mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+}
+
+.pa-marquee-track {
+    display: flex;
+    align-items: center;
+    gap: 80px; /* Gap between individual logos */
+    flex-shrink: 0;
+    /* 25s controls the speed. Change to make it faster/slower */
+    animation: scrollMarquee 25s linear infinite; 
+}
+
+/* Pause animation on hover */
+.pa-marquee-wrapper:hover .pa-marquee-track {
+    animation-play-state: paused;
+}
+
+/* Logo Box */
+.pa-logo-box {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+}
+
+.pa-logo-box:hover {
+    transform: scale(1.05);
+}
+
+/* For actual <img> tags when you add them */
+.pa-logo-box img {
+    height: 40px;
+    width: auto;
+    object-fit: contain;
+    filter: grayscale(100%) opacity(0.6);
+    transition: filter 0.4s ease, opacity 0.4s ease;
+}
+
+.pa-logo-box:hover img {
+    filter: grayscale(0%) opacity(1);
+}
+
+/* Dummy Text Logo Styles (Fallback) */
+.pa-dummy-logo {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #888888;
+    font-family: 'Inter', sans-serif;
+    white-space: nowrap;
+    transition: color 0.3s ease;
+}
+
+.pa-logo-box:hover .pa-dummy-logo {
+    color: var(--brand-red, #c82027);
+}
+
+/* The Infinite Scroll Keyframe */
+@keyframes scrollMarquee {
+    from {
+        transform: translateX(0);
+    }
+    to {
+        /* Moves track entirely to the left, factoring in the gap */
+        transform: translateX(calc(-100% - 80px)); 
+    }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .pa-section { padding: 80px 5%; }
+    .pa-marquee-wrapper { gap: 40px; }
+    .pa-marquee-track { gap: 40px; animation-duration: 15s; /* Faster on mobile */ }
+    .pa-dummy-logo { font-size: 1.1rem; }
+    .pa-logo-box img { height: 30px; }
+}

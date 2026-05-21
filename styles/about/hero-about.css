@@ -1,0 +1,76 @@
+/* styles/about/hero-about.css */
+
+.ha-hero {
+    position: relative;
+    width: 100%;
+    height: 60vh; /* Adjusts height to look like a banner */
+    min-height: 450px;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+}
+
+/* Background & Overlay */
+.ha-bg-wrapper {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+}
+
+.ha-bg-img {
+    width: 100%;
+    height: 120%; /* 20% extra height for parallax scrolling space */
+    object-fit: cover;
+    transform-origin: center;
+    will-change: transform; /* Performance optimization for GSAP */
+}
+
+.ha-overlay {
+    position: absolute;
+    inset: 0;
+    /* Gradient from dark left to lighter right */
+    background: linear-gradient(to right, rgba(0,0,0,0.7) 0%, rgba(0,0,0,0.2) 100%);
+}
+
+/* Container & Text */
+.ha-container {
+    position: relative;
+    z-index: 10;
+    width: 100%;
+    max-width: 1440px; /* Added max-width for safety */
+    margin: 0 auto;    /* Centers the container */
+    /* FIX: Added 5% padding on left and right so it never sticks to the edge */
+    padding: 80px 5% 0 5%; 
+}
+
+.ha-content {
+    max-width: 800px;
+}
+
+.ha-text-mask {
+    overflow: hidden;
+    padding-bottom: 10px; /* Prevents text shadow/descenders from clipping */
+}
+
+.ha-title {
+    font-size: clamp(3.5rem, 6vw, 5rem);
+    font-family: var(--font-heading, 'Clash Display', sans-serif);
+    font-weight: 700;
+    color: #ffffff;
+    margin: 0;
+    letter-spacing: -0.02em;
+    text-shadow: 0 10px 30px rgba(0,0,0,0.3);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .ha-hero { height: 50vh; min-height: 350px; }
+    .ha-overlay { background: linear-gradient(to top, rgba(0,0,0,0.7) 0%, rgba(0,0,0,0.3) 100%); }
+    .ha-content { text-align: center; margin: 0 auto; }
+}
+
+@media (max-width: 600px) {
+    .ha-title { font-size: 3rem; }
+    .ha-container { padding-top: 60px; }
+}

@@ -1,0 +1,173 @@
+/* styles/individuals/how-it-works.css */
+
+.section-hiw-premium {
+    position: relative;
+    width: 100%;
+    background-color: #ffffff; /* Sharp white for contrast */
+    padding: 120px 5%;
+    overflow: hidden;
+}
+
+.hiwp-container {
+    max-width: 1280px;
+    margin: 0 auto;
+}
+
+/* Header */
+.hiwp-header { text-align: center; margin-bottom: 80px; }
+.hiwp-title { font-size: clamp(2.8rem, 4.5vw, 3.8rem); font-family: var(--font-heading, 'Clash Display', sans-serif); font-weight: 700; color: #111111; margin: 0 0 15px 0; letter-spacing: -0.02em; }
+.hiwp-subtitle { font-size: clamp(1.1rem, 1.5vw, 1.25rem); color: #555555; font-weight: 500; margin: 0; }
+
+/* Process Wrapper (Desktop: Horizontal Flex) */
+.hiwp-process-wrapper {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    position: relative;
+    gap: 20px;
+}
+
+/* Individual Step */
+.hiwp-step {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    position: relative;
+    z-index: 2;
+    transition: transform 0.3s ease;
+}
+
+.hiwp-step:hover {
+    transform: translateY(-5px);
+}
+
+/* Icon Box Design */
+.hiwp-icon-box {
+    width: 80px;
+    height: 80px;
+    background: #f8f6f0;
+    border: 1px solid rgba(200, 32, 39, 0.1);
+    border-radius: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    margin-bottom: 30px;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.03);
+    transition: all 0.3s ease;
+}
+
+.hiwp-step:hover .hiwp-icon-box {
+    background: var(--brand-red, #c82027);
+    border-color: var(--brand-red, #c82027);
+    box-shadow: 0 15px 30px rgba(200, 32, 39, 0.2);
+}
+
+.hiwp-emoji {
+    font-size: 32px;
+    line-height: 1;
+    transition: transform 0.3s ease;
+}
+
+.hiwp-step:hover .hiwp-emoji {
+    transform: scale(1.1);
+    filter: brightness(0) invert(1); /* Turns emoji white on red background */
+}
+
+/* Step Number Badge */
+.hiwp-step-num {
+    position: absolute;
+    top: -10px; right: -10px;
+    background: #111; color: #fff;
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    display: flex; justify-content: center; align-items: center;
+    font-size: 0.8rem; font-weight: 700; font-family: 'Inter', sans-serif;
+    border: 2px solid #fff;
+}
+
+/* Typography */
+.hiwp-step-title {
+    font-size: 1.3rem; font-family: var(--font-heading, sans-serif); font-weight: 700;
+    color: #111111; margin: 0 0 12px 0; line-height: 1.2;
+}
+
+.hiwp-step-desc {
+    font-size: 0.95rem; color: #666666; line-height: 1.6; margin: 0; max-width: 260px;
+}
+
+/* Connector Lines (Desktop) */
+.hiwp-connector {
+    flex: 0 0 100px; /* Fixed width for lines */
+    height: 2px;
+    background: #c76868;
+    margin-top: 40px; /* Aligns with the center of the icon box */
+    position: relative;
+    border-radius: 2px;
+    overflow: hidden;
+}
+
+/* The animated red fill */
+
+
+/* Button */
+.hiwp-btn-wrapper { text-align: center; margin-top: 70px; }
+.hiwp-btn-solid {
+    display: inline-flex; justify-content: center; align-items: center;
+    background: #7a1116; color: #ffffff; font-size: 1.1rem; font-weight: 600;
+    padding: 16px 42px; border-radius: 50px; text-decoration: none;
+    transition: all 0.3s ease; box-shadow: 0 10px 20px rgba(122, 17, 22, 0.2);
+}
+.hiwp-btn-solid:hover { background: var(--brand-red, #c82027); transform: translateY(-3px); box-shadow: 0 15px 30px rgba(200, 32, 39, 0.3); }
+
+/* =========================================
+   RESPONSIVE (The Vertical Timeline Magic)
+========================================= */
+@media (max-width: 900px) {
+    .hiwp-process-wrapper {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0;
+        padding-left: 20px;
+    }
+
+    .hiwp-step {
+        flex-direction: row;
+        text-align: left;
+        width: 100%;
+        gap: 24px;
+        padding-bottom: 40px; /* Space for the line */
+    }
+
+    .hiwp-icon-box { margin-bottom: 0; flex-shrink: 0; }
+    .hiwp-step-desc { max-width: 100%; }
+
+    /* Convert horizontal connectors to vertical timeline lines */
+    .hiwp-connector {
+        position: absolute;
+        left: 39px; /* Centers line under the 80px icon box */
+        top: 80px; /* Starts below the icon */
+        height: calc(100% - 100px); /* Extends to next step */
+        width: 2px;
+        margin-top: 0;
+        flex: none;
+    }
+
+    .hiwp-line-fill {
+        transform: scaleY(0); /* Animate downwards on mobile */
+        transform-origin: top;
+    }
+
+    /* Hide the last connector so it doesn't hang into the button */
+    .hiwp-connector:last-of-type { display: none; }
+}
+
+@media (max-width: 600px) {
+    .section-hiw-premium { padding: 80px 5%; }
+    .hiwp-icon-box { width: 60px; height: 60px; }
+    .hiwp-emoji { font-size: 24px; }
+    .hiwp-connector { left: 29px; top: 60px; height: calc(100% - 80px); }
+    .hiwp-step-num { width: 22px; height: 22px; font-size: 0.7rem; top: -5px; right: -5px; }
+}

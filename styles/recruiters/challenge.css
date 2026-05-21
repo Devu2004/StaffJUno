@@ -1,0 +1,99 @@
+/* styles/recruiters/challenge.css */
+
+.cha-section {
+    position: relative;
+    width: 100%;
+    background-color: #faf9f6; /* Premium soft beige from screenshot */
+    padding: 120px 5%;
+    overflow: hidden;
+}
+
+.cha-container {
+    max-width: 1100px; /* Kept slightly narrow for better text readability */
+    margin: 0 auto;
+}
+
+/* --- Header --- */
+.cha-header {
+    text-align: center;
+    margin-bottom: 70px;
+}
+
+.cha-label {
+    display: inline-block;
+    font-size: 0.95rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em;
+    color: var(--brand-red, #c82027);
+    margin-bottom: 16px;
+    background: rgba(200, 32, 39, 0.08);
+    padding: 6px 16px; border-radius: 50px;
+}
+
+.cha-title {
+    font-size: clamp(2.5rem, 4vw, 3.5rem);
+    font-family: var(--font-heading, 'Clash Display', sans-serif);
+    font-weight: 700; color: #111111; line-height: 1.1; margin: 0 0 24px 0;
+}
+
+.cha-desc {
+    font-size: clamp(1.05rem, 1.5vw, 1.15rem);
+    color: #555555; line-height: 1.6; margin: 0 auto; max-width: 800px;
+}
+
+/* --- Stats Grid --- */
+.cha-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+    align-items: stretch;
+}
+
+/* Premium White Card */
+.cha-stat-card {
+    background: #ffffff;
+    border-radius: 20px;
+    padding: 40px 30px;
+    text-align: center;
+    border: 1px solid rgba(0, 0, 0, 0.04);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.03);
+    transition: transform 0.4s cubic-bezier(0.165, 0.84, 0.44, 1), box-shadow 0.4s ease;
+    display: flex; flex-direction: column; justify-content: center;
+}
+
+.cha-stat-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.08);
+    border-color: rgba(200, 32, 39, 0.1);
+}
+
+.cha-stat-inner { display: flex; flex-direction: column; align-items: center; }
+
+/* Massive Dynamic Number */
+.cha-number {
+    font-size: clamp(3.5rem, 5vw, 4.5rem);
+    font-family: var(--font-heading, sans-serif);
+    font-weight: 700;
+    color: #111111; margin: 0 0 16px 0; line-height: 1;
+    display: flex; align-items: baseline;
+}
+
+/* Percent sign colored and slightly smaller */
+.cha-percent {
+    font-size: clamp(2rem, 3vw, 2.5rem);
+    color: var(--brand-red, #c82027);
+    margin-left: 4px;
+}
+
+.cha-stat-text {
+    font-size: 1rem; color: #666666; line-height: 1.6; margin: 0;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+    .cha-stats-grid { grid-template-columns: 1fr; gap: 20px; }
+    .cha-stat-card { padding: 30px 20px; }
+}
+
+@media (max-width: 600px) {
+    .cha-section { padding: 80px 5%; }
+    .cha-title { font-size: 2.2rem; }
+}

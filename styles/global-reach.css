@@ -1,0 +1,165 @@
+/* styles/global-reach.css */
+
+.global-reach-modern {
+    position: relative;
+    width: 100%;
+    min-height: 100vh;
+    background-color: #030303;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    padding: 120px 5%;
+}
+
+.gr-layout {
+    position: relative;
+    z-index: 10;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    max-width: 1440px;
+    margin: 0 auto;
+    gap: 60px;
+}
+
+/* --- Typography --- */
+.gr-text-col { flex: 1; max-width: 550px; }
+
+.gr-title {
+    font-size: clamp(3.2rem, 5.5vw, 5rem);
+    line-height: 1.05;
+    font-family: var(--font-heading);
+    font-weight: 700;
+    color: #fff;
+    margin: 0;
+    letter-spacing: -0.03em;
+}
+
+.text-accent { color: var(--brand-red); }
+.mt-40 { margin-top: 40px; }
+.mt-20 { margin-top: 20px; }
+.overflow-hidden { overflow: hidden; }
+
+.gr-subtitle { font-size: 1.4rem; color: #fff; font-weight: 500; }
+.gr-body { font-size: 1.15rem; color: #a1a1aa; line-height: 1.6; }
+
+/* --- Modern Map Styling --- */
+.gr-map-col {
+    flex: 1.2; /* Takes slightly more space than text */
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.map-container {
+    position: relative;
+    width: 100%;
+    max-width: 800px;
+    aspect-ratio: 10 / 6; /* Locks the ratio so SVG and HTML dots perfectly align everywhere */
+}
+
+/* Abstract Dot Mesh */
+.dotted-world-bg {
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(rgba(255, 255, 255, 0.08) 2px, transparent 2px);
+    background-size: 24px 24px;
+    mask-image: radial-gradient(ellipse at center, black 30%, transparent 70%);
+    -webkit-mask-image: radial-gradient(ellipse at center, black 30%, transparent 70%);
+    z-index: 1;
+}
+
+/* SVG Connection Arcs */
+.map-svg-arcs {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 2;
+    pointer-events: none;
+}
+
+.arc-path {
+    fill: none;
+    stroke: rgba(200, 32, 39, 0.6);
+    stroke-width: 2;
+    stroke-dasharray: 6 6; /* Makes the line dotted */
+    stroke-linecap: round;
+}
+
+/* Glowing Location Nodes */
+.map-node {
+    position: absolute;
+    transform: translate(-50%, -50%) scale(0); /* Hidden initially for GSAP */
+    z-index: 5;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.node-dot {
+    width: 10px; height: 10px;
+    background-color: #fff;
+    border-radius: 50%;
+    box-shadow: 0 0 10px rgba(255,255,255,0.8);
+    position: relative;
+    z-index: 2;
+}
+
+.hub-dot {
+    background-color: var(--brand-red);
+    box-shadow: 0 0 15px var(--brand-red);
+    width: 14px; height: 14px;
+}
+
+.node-ring {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 30px; height: 30px;
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    border-radius: 50%;
+    animation: radarPulse 2.5s infinite ease-out;
+}
+
+.hub-ring {
+    border-color: rgba(200, 32, 39, 0.6);
+    width: 40px; height: 40px;
+}
+
+.node-name {
+    margin-top: 10px;
+    color: #fff;
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    background: rgba(255, 255, 255, 0.05);
+    padding: 4px 12px;
+    border-radius: 20px;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    white-space: nowrap;
+}
+
+/* Pulse Animation */
+@keyframes radarPulse {
+    0% { transform: translate(-50%, -50%) scale(0.5); opacity: 1; }
+    100% { transform: translate(-50%, -50%) scale(2.5); opacity: 0; }
+}
+
+/* Fully Responsive Adjustments */
+@media (max-width: 1024px) {
+    .gr-layout { flex-direction: column; text-align: center; }
+    .gr-text-col { display: flex; flex-direction: column; align-items: center; max-width: 100%; }
+    .gr-map-col { margin-top: 40px; }
+}
+
+@media (max-width: 600px) {
+    .map-container { aspect-ratio: 1 / 1; } /* Make map taller on mobile */
+    .node-name { font-size: 0.7rem; padding: 3px 8px; }
+}

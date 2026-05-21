@@ -1,0 +1,258 @@
+/* ==========================================
+   HEADER & NAVIGATION LAYOUT
+========================================== */
+
+.site-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 100;
+    transition: background 0.4s ease, padding 0.4s ease, backdrop-filter 0.4s ease;
+    padding: 24px 0; /* Generous padding initially */
+}
+
+/* Class added via JS on scroll */
+.site-header.scrolled {
+    padding: 16px 0;
+    background: rgba(10, 10, 10, 0.8);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.navbar {
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 0 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.brand-logo img {
+    height: 40px;
+    width: auto;
+    display: block;
+}
+
+.nav-links {
+    display: flex;
+    gap: 40px;
+}
+
+.nav-item {
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--text-main);
+    opacity: 0.8;
+    position: relative;
+    transition: opacity 0.3s ease;
+}
+
+.nav-item:hover {
+    opacity: 1;
+}
+
+/* Awwwards style underline animation */
+.nav-item::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 1px;
+    bottom: -4px;
+    left: 0;
+    background-color: var(--brand-red);
+    transition: width 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.nav-item:hover::after {
+    width: 100%;
+}
+
+.nav-actions {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+}
+
+/* Mobile Menu Toggle - Hidden on Desktop */
+.menu-toggle {
+    display: none;
+    background: none;
+    border: none;
+    cursor: none; /* Let custom cursor handle it */
+    width: 30px;
+    height: 20px;
+    position: relative;
+    z-index: 101;
+}
+
+.menu-toggle .line {
+    position: absolute;
+    width: 100%;
+    height: 2px;
+    background-color: var(--text-main);
+    transition: transform 0.3s ease, top 0.3s ease;
+}
+
+.line-1 { top: 0; }
+.line-2 { top: 10px; }
+
+/* Responsive Adjustments */
+@media (max-width: 992px) {
+    .nav-links {
+        display: none; /* Hide only links on half-screen/tablet */
+    }
+    .menu-toggle {
+        display: block;
+        margin-left: 20px; /* Add spacing between buttons and hamburger */
+    }
+    .navbar {
+        padding: 0 24px;
+    }
+}
+
+/* Hide buttons only on very small mobile screens */
+@media (max-width: 600px) {
+    .nav-actions {
+        display: none; 
+    }
+}
+
+.hero-section {
+    position: relative;
+    width: 100%;
+    min-height: 100vh; /* Takes up full screen height */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 0 40px;
+    overflow: hidden;
+}
+
+.hero-bg-wrapper {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    overflow: hidden;
+}
+
+.hero-bg-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transform: scale(1.1); /* Scaled up initially so GSAP can slowly zoom it out */
+}
+
+/* Linear gradient overlay so text is 100% readable */
+.hero-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(180deg, rgba(10,10,10,0.85) 0%, rgba(10,10,10,0.5) 50%, var(--bg-color) 100%);
+}
+
+.hero-content {
+    position: relative;
+    z-index: 10;
+    max-width: 1440px;
+    margin: 0 auto;
+    width: 100%;
+    padding-top: 60px; /* Offset for navbar */
+}
+
+.overflow-hidden {
+    overflow: hidden; /* Crucial for the GSAP text slide-up animation */
+}
+
+.hero-title {
+    font-size: 5.5rem;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+}
+
+.text-accent {
+    color: var(--brand-red);
+}
+
+.mt-20 { margin-top: 20px; }
+.mt-40 { margin-top: 40px; }
+
+.hero-subtitle {
+    font-size: 1.15rem;
+    color: var(--text-muted);
+    max-width: 650px;
+    line-height: 1.6;
+}
+
+.btn-large {
+    padding: 16px 40px;
+    font-size: 1.05rem;
+}
+
+/* --- Premium Glassmorphism Stats Cards --- */
+.hero-stats-wrapper {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100%;
+    max-width: 1440px;
+    padding: 0 40px 40px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+    z-index: 10;
+}
+
+.stat-card {
+    background: rgba(255, 255, 255, 0.03);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    padding: 32px 24px;
+    border-radius: 16px;
+    transition: transform 0.4s ease, border-color 0.4s ease, background 0.4s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-8px);
+    border-color: rgba(200, 32, 39, 0.4); /* Subtle red glow on hover */
+    background: rgba(255, 255, 255, 0.06);
+}
+
+.stat-number {
+    font-size: 2.8rem;
+    color: #fff;
+    margin-bottom: 8px;
+}
+
+.stat-text {
+    font-size: 0.95rem;
+    color: var(--text-muted);
+    font-weight: 500;
+}
+
+/* Responsive adjustments */
+@media (max-width: 992px) {
+    .hero-title { font-size: 4rem; }
+    .hero-stats-wrapper {
+        position: relative;
+        bottom: auto;
+        left: auto;
+        transform: none;
+        padding: 60px 0 0;
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .hero-title { font-size: 3rem; }
+    .hero-stats-wrapper { grid-template-columns: 1fr; }
+}
